@@ -1,0 +1,19 @@
+# FUSE passthrough
+persist.sys.fuse.passthrough.enable=true
+
+# HWUI
+debug.hwui.skia_atrace_enabled=false
+
+# FM Radio configuration
+ro.fm.chip=0x6635
+ro.fm.band=3
+ro.fm.low_band=875
+ro.fm.high_band=1080
+ro.fm.seek_space=10
+
+# lineage_pearl.mk spoofs ro.build.fingerprint to the stock "user/release-keys"
+# fingerprint. Keep ro.build.tags consistent with it, otherwise recovery's
+# post-build tag check (bootable/recovery/install/install.cpp) rejects every
+# user-variant OTA with "Post build-tag release-keys does not match device
+# build tag test-keys".
+ro.build.tags=release-keys

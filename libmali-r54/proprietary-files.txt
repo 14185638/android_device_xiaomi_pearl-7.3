@@ -1,0 +1,55 @@
+# Mali r54p1 (UK 1.38) GPU userspace stack, taken from the Xiaomi 13T
+# (aristotle, MT6896, OS3.0.302.0) dump.
+#
+# These replace the vendor r32p1 blobs that used to live in
+# device/xiaomi/mt6895-common; the kernel side (mali_kbase r54p1, GED,
+# gpueb, gpufreq) is built from source in the 7.3 kernel tree.
+#
+# Both ABIs: the product is hybrid (zygote64_32).
+
+# CSF firmware (UK 1.38); r54 has no *_reload copy
+vendor/firmware/mali_csffw.bin|e8eb98a66b7f13abd5a5cf2516b4b15ca5ec93a3
+
+# --- 64-bit driver + MEOW wrappers -------------------------------------
+vendor/lib64/egl/mt6895/libGLES_mali.so;SYMLINK=vendor/lib64/egl/libGLES_mali.so|2ccb2c782ae708ae89586c16c142b4df77b93a02
+vendor/lib64/egl/libGLES_meow.so|2ec0abe202aab77cf5f3346d7f6107967d8b4536
+vendor/lib64/egl/libMEOW_data.so|ff122837d8e2278bd9aaf673b0c73216cc711c31
+vendor/lib64/egl/libMEOW_gift.so|afa72f07ca7047c2eac41f8ebca3b4a47fdf2950
+vendor/lib64/egl/libMEOW_mfrc_ext.so|0978afd27881d4022837bd1fc3aa575224df2019
+vendor/lib64/egl/libMEOW_qt.so|0671b5aca493c947b9acd6495c01dc789b3ecb4c
+vendor/lib64/egl/libMEOW_trace.so|3ed0f3b2045a5a64fbb81ddc9ca72d5b8ae72c79
+
+# --- 64-bit MTK/ARM support libraries ----------------------------------
+vendor/lib64/libged.so|a7f5c83994dc6bb0bb341bfda93e5dbcc2865c5f
+vendor/lib64/mt6895/libmtk_mali_user.so;SYMLINK=vendor/lib64/libmtk_mali_user.so|ec3021c812b7245791517cff68d690c2eff58bbd
+vendor/lib64/libgpud.so|1a8874e164a64374d681bbf014700e91b91aa09d|85ddf3b99cb450f48d00e647033dbb1588b96b71
+
+# --- 64-bit dependencies the r54 blobs need and the r32 stack did not --
+vendor/lib64/mt6895/arm.graphics-V5-ndk.so;SYMLINK=vendor/lib64/arm.graphics-V5-ndk.so|2179850b6b65dac4d3261c4145ddefe117944b1d
+vendor/lib64/mt6895/arm.mali.platform-V2-ndk.so;SYMLINK=vendor/lib64/arm.mali.platform-V2-ndk.so|899ebafd7ecb684e3e669fa03612575449438ab0
+vendor/lib64/mt6895/libarm_mali_config_sysprops.so;SYMLINK=vendor/lib64/libarm_mali_config_sysprops.so|aa2eec21f2c6f9d93e213890af17efb7dd58c822
+vendor/lib64/mt6895/libarm_egl_properties_sysprop.so;SYMLINK=vendor/lib64/libarm_egl_properties_sysprop.so|3379c5a9b9eb3812c4e951ee438a77390b66357a
+vendor/lib64/mt6895/libarm_gralloc_properties_sysprop.so;SYMLINK=vendor/lib64/libarm_gralloc_properties_sysprop.so|7bab28fd5b6fc0434d46fe40b260d84cae796ace
+
+# --- ArcSoft MFSR built with Mali Valhall r54 OpenCL program binaries ---
+vendor/lib64/libarcsoft_mf_superresolution.so|cb23515f80155393b4ff8ab78ef91412f387938b
+
+# --- 32-bit driver + MEOW wrappers -------------------------------------
+vendor/lib/egl/mt6895/libGLES_mali.so;SYMLINK=vendor/lib/egl/libGLES_mali.so|675c7ef10f0a87af7b890d902a7d0b502767c0a8
+vendor/lib/egl/libGLES_meow.so|fb6e2704724d4d67dfa2184a91f1c4691d2a8279
+vendor/lib/egl/libMEOW_gift.so|89de354126690ecbb01dab2a08794ad3ecf775e9
+vendor/lib/egl/libMEOW_mfrc_ext.so|443166e3d5e73049b6b4a1e45eeeeb5f7ed25094
+vendor/lib/egl/libMEOW_qt.so|6f55adbc668b6de26edd08011ed5015c68e63aed
+vendor/lib/egl/libMEOW_trace.so|37bbc802ce7495b6da70e0303226386b3ff02055
+
+# --- 32-bit MTK/ARM support libraries ----------------------------------
+vendor/lib/libged.so|71a8d17d71dd91aaaadb65a9e8a701d99f9995e1
+vendor/lib/libgpud.so|e48cd03a6e2154748261533416a626e2ec47597f|911eb217a2195427b16b35f74e1b638b75cde06c
+vendor/lib/mt6895/libmtk_mali_user.so;SYMLINK=vendor/lib/libmtk_mali_user.so|9ee9e18496569f379bac048ddc3369abce274607
+
+# --- 32-bit dependencies ------------------------------------------------
+vendor/lib/mt6895/arm.graphics-V5-ndk.so;SYMLINK=vendor/lib/arm.graphics-V5-ndk.so|ad3e58b0700b29c8ae85a0a9f30aa855f7ff1c39
+vendor/lib/mt6895/arm.mali.platform-V2-ndk.so;SYMLINK=vendor/lib/arm.mali.platform-V2-ndk.so|5c9e290596fad317de199efa7cfe726cd09e994b
+vendor/lib/mt6895/libarm_mali_config_sysprops.so;SYMLINK=vendor/lib/libarm_mali_config_sysprops.so|a50cb7117e7c5d3f42dbf3177d44f83ef1a50ec3
+vendor/lib/mt6895/libarm_egl_properties_sysprop.so;SYMLINK=vendor/lib/libarm_egl_properties_sysprop.so|52b72679bf3713363cf9ebb863621a72f8528370
+vendor/lib/mt6895/libarm_gralloc_properties_sysprop.so;SYMLINK=vendor/lib/libarm_gralloc_properties_sysprop.so|a8892530feeb42bad2dc7c4ee3fd92d380ab26c9
