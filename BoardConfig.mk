@@ -47,4 +47,3 @@ DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
 
 # Inherit the proprietary files
 include vendor/xiaomi/pearl/BoardConfigVendor.mk
-include vendor/xiaomi/miuicamera-pearl/BoardConfig.mk
