@@ -8,7 +8,7 @@
     "target_path": "vendor/xiaomi/pearl"
   },
   {
-    "repository": "Xiaomi-MT6896-OSS/proprietary_vendor_xiaomi_miuicamera-pearl",
+    "repository": "14185638/proprietary_vendor_xiaomi_miuicamera-pearl_OS4",
     "target_path": "vendor/xiaomi/miuicamera-pearl"
   }
 ]
