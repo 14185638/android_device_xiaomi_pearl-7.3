@@ -1,0 +1,7 @@
+# SoterService (com.tencent.soter.soterserver, targetSdk=35) runs in the
+# platform_app_36 domain on Android 17 and talks to HIDL soterd/mlipayd.
+binder_call(platform_app_36, hal_mlipay_default)
+allow platform_app_36 hal_mlipay_hwservice:hwservice_manager find;
+
+allow platform_app_36 hal_soterservice_hwservice:hwservice_manager find;
+binder_call(platform_app_36, hal_soterservice_default)

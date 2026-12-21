@@ -262,6 +262,7 @@ debug.sf.treat_170m_as_sRGB=1
 ro.vendor.mtk_thermal_2_0=1
 
 # TEE
+ro.board.first_api_level=31
 ro.hardware.gatekeeper=mitee
 ro.hardware.wechat=mitee
 ro.hardware.kmsetkey=mitee
