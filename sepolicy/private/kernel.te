@@ -1,0 +1,8 @@
+# In recovery, /vendor is not mounted and touchscreen firmware is loaded via
+# request_firmware() from the vendor ramdisk (labeled rootfs). Linux 7.3
+# enforces system:firmware_load on firmware files, while platform sepolicy
+# only grants kernel firmware_load on self (and mt6895-common adds
+# vendor_file for normal boot).
+recovery_only(`
+  allow kernel rootfs:system firmware_load;
+')
