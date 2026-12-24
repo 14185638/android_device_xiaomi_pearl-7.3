@@ -9,6 +9,13 @@ DEVICE_PATH := device/xiaomi/pearl
 # Inherit from mt6895-common
 include device/xiaomi/mt6895-common/BoardConfigCommon.mk
 
+# Build pearl as 64-bit only without modifying mt6895-common (used by yuechu).
+TARGET_2ND_ARCH :=
+TARGET_2ND_ARCH_VARIANT :=
+TARGET_2ND_CPU_ABI :=
+TARGET_2ND_CPU_ABI2 :=
+TARGET_2ND_CPU_VARIANT :=
+
 # Use pearl's USB gadget configuration instead of the generic MediaTek rc.
 SOONG_CONFIG_NAMESPACES += mediatek_gadget
 SOONG_CONFIG_mediatek_gadget += use_custom_usb_gadget_rc
