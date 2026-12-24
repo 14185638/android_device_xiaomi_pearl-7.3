@@ -10,6 +10,9 @@ $(call inherit-product, device/xiaomi/mt6895-common/mt6895.mk)
 # Display
 $(call soong_config_set_bool,surfaceflinger,register_displayservice,true)
 
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/displayconfig/display_id_4627039422300187648.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/display_id_4627039422300187648.xml
+
 # MIUI Camera (PEARL OS4 6.6)
 $(call inherit-product, vendor/xiaomi/miuicamera-pearl/device.mk)
 

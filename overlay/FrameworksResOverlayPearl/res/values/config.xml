@@ -153,114 +153,114 @@
          array. The brightness values must be non-negative and non-decreasing. This must be
          overridden in platform specific overlays -->
     <array name="config_autoBrightnessDisplayValuesNits">
-        <item>3.7</item>
-        <item>5.0</item>
-        <item>6.3</item>
-        <item>15.8</item>
-        <item>22.1</item>
-        <item>28.4</item>
-        <item>37.8</item>
-        <item>54.6</item>
-        <item>74.6</item>
-        <item>91.4</item>
-        <item>101.9</item>
-        <item>102.9</item>
-        <item>102.9</item>
-        <item>102.9</item>
-        <item>104.0</item>
-        <item>104.0</item>
-        <item>105.0</item>
-        <item>105.0</item>
-        <item>105.0</item>
-        <item>106.1</item>
-        <item>106.1</item>
-        <item>107.1</item>
-        <item>108.2</item>
-        <item>108.2</item>
-        <item>108.2</item>
-        <item>111.3</item>
-        <item>113.4</item>
-        <item>115.5</item>
-        <item>117.6</item>
-        <item>119.7</item>
-        <item>121.8</item>
-        <item>123.9</item>
-        <item>125.0</item>
-        <item>128.1</item>
-        <item>129.2</item>
-        <item>131.3</item>
-        <item>134.4</item>
-        <item>136.5</item>
-        <item>137.6</item>
-        <item>140.7</item>
-        <item>142.8</item>
-        <item>143.9</item>
-        <item>147.0</item>
-        <item>149.1</item>
-        <item>151.2</item>
-        <item>177.5</item>
-        <item>205.8</item>
-        <item>233.1</item>
-        <item>260.4</item>
-        <item>283.5</item>
-        <item>315.0</item>
-        <item>336.0</item>
-        <item>351.8</item>
-        <item>420.0</item>
-        <item>437.5</item>
-        <item>455.0</item>
-        <item>472.5</item>
-        <item>490.0</item>
-        <item>500.0</item>
-        <item>505.0</item>
-        <item>513.0</item>
-        <item>525.0</item>
-        <item>538.0</item>
-        <item>550.0</item>
-        <item>563.0</item>
-        <item>575.0</item>
-        <item>588.0</item>
-        <item>600.0</item>
-        <item>610.0</item>
-        <item>620.0</item>
-        <item>630.0</item>
-        <item>640.0</item>
-        <item>650.0</item>
-        <item>660.0</item>
-        <item>670.0</item>
-        <item>680.0</item>
-        <item>690.0</item>
-        <item>700.0</item>
-        <item>705.0</item>
-        <item>710.0</item>
-        <item>715.0</item>
-        <item>720.0</item>
-        <item>725.0</item>
-        <item>730.0</item>
-        <item>735.0</item>
-        <item>740.0</item>
-        <item>745.0</item>
-        <item>750.0</item>
-        <item>755.0</item>
-        <item>760.0</item>
-        <item>765.0</item>
-        <item>770.0</item>
-        <item>775.0</item>
-        <item>800.0</item>
-        <item>817.0</item>
-        <item>833.0</item>
-        <item>850.0</item>
-        <item>867.0</item>
-        <item>883.0</item>
-        <item>900.0</item>
-        <item>913.0</item>
-        <item>925.0</item>
-        <item>938.0</item>
-        <item>950.0</item>
-        <item>963.0</item>
-        <item>975.0</item>
-        <item>988.0</item>
-        <item>1000.0</item>
+        <item>5.42</item>
+        <item>10.06</item>
+        <item>19.09</item>
+        <item>27.39</item>
+        <item>32.77</item>
+        <item>43.02</item>
+        <item>60.11</item>
+        <item>74.03</item>
+        <item>78.92</item>
+        <item>87.71</item>
+        <item>93.57</item>
+        <item>98.94</item>
+        <item>99.43</item>
+        <item>99.67</item>
+        <item>99.91</item>
+        <item>100.16</item>
+        <item>100.89</item>
+        <item>101.38</item>
+        <item>101.87</item>
+        <item>102.11</item>
+        <item>102.60</item>
+        <item>102.84</item>
+        <item>103.58</item>
+        <item>104.31</item>
+        <item>104.80</item>
+        <item>105.78</item>
+        <item>108.22</item>
+        <item>109.93</item>
+        <item>111.64</item>
+        <item>112.12</item>
+        <item>114.08</item>
+        <item>115.54</item>
+        <item>117.25</item>
+        <item>118.96</item>
+        <item>120.91</item>
+        <item>122.38</item>
+        <item>124.09</item>
+        <item>126.29</item>
+        <item>127.75</item>
+        <item>129.70</item>
+        <item>131.17</item>
+        <item>133.37</item>
+        <item>134.59</item>
+        <item>136.79</item>
+        <item>138.25</item>
+        <item>164.87</item>
+        <item>191.48</item>
+        <item>221.27</item>
+        <item>251.31</item>
+        <item>281.58</item>
+        <item>313.81</item>
+        <item>346.53</item>
+        <item>390.97</item>
+        <item>430.04</item>
+        <item>464.23</item>
+        <item>488.65</item>
+        <item>500.00</item>
+        <item>500.00</item>
+        <item>500.00</item>
+        <item>500.00</item>
+        <item>500.00</item>
+        <item>537.53</item>
+        <item>557.01</item>
+        <item>560.23</item>
+        <item>575.02</item>
+        <item>594.50</item>
+        <item>612.51</item>
+        <item>631.99</item>
+        <item>650.00</item>
+        <item>650.00</item>
+        <item>650.00</item>
+        <item>650.00</item>
+        <item>650.00</item>
+        <item>650.00</item>
+        <item>650.00</item>
+        <item>650.00</item>
+        <item>650.00</item>
+        <item>650.00</item>
+        <item>650.00</item>
+        <item>650.00</item>
+        <item>650.00</item>
+        <item>650.00</item>
+        <item>650.00</item>
+        <item>650.00</item>
+        <item>650.00</item>
+        <item>650.00</item>
+        <item>650.00</item>
+        <item>650.00</item>
+        <item>650.00</item>
+        <item>650.00</item>
+        <item>650.00</item>
+        <item>650.00</item>
+        <item>650.00</item>
+        <item>650.00</item>
+        <item>650.00</item>
+        <item>650.00</item>
+        <item>650.00</item>
+        <item>650.00</item>
+        <item>650.00</item>
+        <item>650.00</item>
+        <item>650.00</item>
+        <item>650.00</item>
+        <item>650.00</item>
+        <item>650.00</item>
+        <item>650.00</item>
+        <item>650.00</item>
+        <item>650.00</item>
+        <item>650.00</item>
     </array>
 
     <!-- An array describing the screen's backlight values corresponding to the brightness
@@ -268,6 +268,7 @@
          This array should be equal in size to config_screenBrightnessBacklight. -->
     <array name="config_screenBrightnessBacklight">
         <item>1</item>
+        <item>128</item>
         <item>255</item>
     </array>
 
@@ -278,8 +279,9 @@
          brightness modes but only the maximum brightness value obtainable in a sustainable manner.
          This array should be equal in size to config_screenBrightnessBacklight -->
     <array name="config_screenBrightnessNits">
-        <item>4.5</item>
-        <item>1000</item>
+        <item>2.0</item>
+        <item>500.0</item>
+        <item>650.0</item>
     </array>
 
     <!-- Array of hysteresis constraint values for brightening, represented as tenths of a
@@ -326,7 +328,7 @@
     <!-- Screen brightness used to dim the screen when the user activity
          timeout expires.  May be less than the minimum allowed brightness setting
          that can be set by the user. -->
-    <item name="config_screenBrightnessDimFloat" format="float" type="dimen">0.003663898</item>
+    <item name="config_screenBrightnessDimFloat" format="float" type="dimen">0.001709819</item>
 
     <!-- Screen brightness used to dim the screen while dozing in a very low power state.
          May be less than the minimum allowed brightness setting
@@ -340,6 +342,39 @@
          hysteresis threshold. -->
     <integer name="config_autoBrightnessBrighteningLightDebounce">1000</integer>
     <integer name="config_autoBrightnessDarkeningLightDebounce">1000</integer>
+
+    <!-- Stock PEARL ambient light hysteresis thresholds (per mille) -->
+    <integer-array name="config_ambientThresholdLevels">
+        <item>2</item>
+        <item>10</item>
+        <item>30</item>
+        <item>100</item>
+        <item>800</item>
+        <item>2000</item>
+        <item>4000</item>
+    </integer-array>
+
+    <integer-array name="config_ambientBrighteningThresholds">
+        <item>2</item>
+        <item>5</item>
+        <item>10</item>
+        <item>30</item>
+        <item>100</item>
+        <item>400</item>
+        <item>600</item>
+        <item>1000</item>
+    </integer-array>
+
+    <integer-array name="config_ambientDarkeningThresholds">
+        <item>800</item>
+        <item>800</item>
+        <item>500</item>
+        <item>500</item>
+        <item>500</item>
+        <item>500</item>
+        <item>500</item>
+        <item>500</item>
+    </integer-array>
 
     <!-- Vibrator pattern for feedback about a long screen/key press -->
     <integer-array name="config_longPressVibePattern">

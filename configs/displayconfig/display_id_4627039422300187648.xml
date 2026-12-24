@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<!--
+    Ported from stock PEARL OS3.0.3.0.VLHCNXM product/etc/displayconfig/display_id_4627039422300187648.xml
+-->
+<displayConfiguration>
+    <!-- Global Brightness-Nit mapping (normal: 7..2047 -> 2..500 nits, HBM: 2048..4095 -> 500..650 nits) -->
+    <screenBrightnessMap interpolation="linear">
+        <point>
+            <value>0.001709819</value>
+            <nits>2.0</nits>
+        </point>
+        <point>
+            <value>0.49975574</value>
+            <nits>500.0</nits>
+        </point>
+        <point>
+            <value>1.0</value>
+            <nits>650.0</nits>
+        </point>
+    </screenBrightnessMap>
+
+    <screenBrightnessDefault>0.074743524</screenBrightnessDefault>
+
+    <!-- Stock HBM behavior: manual slider caps at 500 nits; sunlight >= 6001 lux unlocks 500..650 nits -->
+    <highBrightnessMode enabled="true">
+        <transitionPoint>0.49975574</transitionPoint>
+        <minimumLux>6001</minimumLux>
+        <!-- Stock sets timing to all 0s (unlimited). Use a 100% duty-cycle 24h window so
+             AOSP HighBrightnessModeController does not reschedule a 1ms loop while in HBM. -->
+        <timing>
+            <timeWindowSecs>86400</timeWindowSecs>
+            <timeMaxSecs>86400</timeMaxSecs>
+            <timeMinSecs>0</timeMinSecs>
+        </timing>
+        <allowInLowPowerMode>true</allowInLowPowerMode>
+        <minimumHdrPercentOfScreen>0</minimumHdrPercentOfScreen>
+    </highBrightnessMode>
+
+    <ambientLightHorizonLong>3000</ambientLightHorizonLong>
+    <ambientLightHorizonShort>1000</ambientLightHorizonShort>
+</displayConfiguration>
