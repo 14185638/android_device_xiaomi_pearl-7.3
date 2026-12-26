@@ -118,12 +118,7 @@ PRODUCT_DEFAULT_DEV_CERTIFICATE := .android-certs/releasekey
 
 # PEARL-specific c2store (provided by vendor/xiaomi/pearl).
 PRODUCT_PACKAGES += \
-    libcodec2_mtk_c2store \
-    libcodec2_soft_mtk_alacdec \
-    libcodec2_soft_mtk_apedec \
-    libcodec2_soft_mtk_imaadpcmdec \
-    libcodec2_soft_mtk_mp3dec \
-    libcodec2_soft_mtk_msadpcmdec
+    libcodec2_mtk_c2store
 
 # Use the device keys for the Bluetooth sepolicy context so the Bluetooth
 # certificate in mac_permissions.xml matches the one used to sign the
