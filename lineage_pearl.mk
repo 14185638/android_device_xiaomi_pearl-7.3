@@ -31,6 +31,9 @@ PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 
 # ROM Flags
 WITH_GMS ?= false
+ifeq ($(WITH_GMS),true)
+$(call inherit-product-if-exists, vendor/gapps/arm64/arm64-vendor.mk)
+endif
 
 # The ACK 7.3 kernel is newer than the kernel requirements known to the
 # Android 17 VINTF matrices (which stop at 6.18). Skip the OTA kernel
