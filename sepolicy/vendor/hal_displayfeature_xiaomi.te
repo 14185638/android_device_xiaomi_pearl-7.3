@@ -55,9 +55,8 @@ binder_call(vendor_displayfeature, vendor_hal_displayfeature_xiaomi_default)
 binder_call(vendor_hal_displayfeature_xiaomi_default, vendor_displayfeature)
 
 # Fix live AVC denials seen on first boot:
-# 1) mtk_hal_pq finding IComposerExt (AIDL + HIDL probe)
+# 1) mtk_hal_pq finding IComposerExt (AIDL)
 hal_client_domain(mtk_hal_pq, hal_mtk_composer_ext)
-allow mtk_hal_pq mtk_hal_composer_ext_hwservice:hwservice_manager find;
 
 # 2) mtk_hal_camera registering aidlbgservice
 allow mtk_hal_camera hal_aidlbgservice_service:service_manager { add find };
