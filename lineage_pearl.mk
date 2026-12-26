@@ -30,7 +30,7 @@ PRODUCT_CHARACTERISTICS := nosdcard
 PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 
 # ROM Flags
-WITH_GMS := false
+WITH_GMS ?= false
 
 # The ACK 7.3 kernel is newer than the kernel requirements known to the
 # Android 17 VINTF matrices (which stop at 6.18). Skip the OTA kernel
