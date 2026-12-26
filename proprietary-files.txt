@@ -441,7 +441,6 @@ vendor/lib64/vendor.mediatek.hardware.mmlpq-V4-ndk.so|5e497d86ae3bb552e1ada94568
 vendor/lib64/vendor.mediatek.hardware.mms-V1-ndk.so|d2626d1d488e3287aa191d9cc70a7c9267606c5b
 vendor/lib64/vendor.mediatek.hardware.pq_aidl-V7-ndk.so|c5177ce6056181b7486872d093f11b3461ba0be5
 vendor/lib64/vendor.xiaomi.hardware.aidlbgservice-V1-ndk.so|0b0998700d0305d28982f05deec282021020bb9e
-vendor/lib64/vendor.xiaomi.hardware.displayfeature@1.0.so|8ea9bad3f9edda60e72b44f357652b3da0ea72be
 vendor/lib64/vendor.xiaomi.hardware.displayfeature_aidl-V2-ndk.so|04c64f51c86e5e853e63ade9f0982728a6d435a3
 odm/etc/df_default.xml|06b6e68205a350e044a7f583d4487051751d6653
 odm/etc/screen_light.xml|f3b357d7609c06358f009adf331ac80eb4d3f864
