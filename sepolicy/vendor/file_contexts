@@ -4,3 +4,7 @@
 
 # Loaded by platform_app through libmialgoengine.so for MIUI Camera.
 /vendor/lib(64)?/libprocessgroup_shim\.so                                               u:object_r:same_process_hal_file:s0
+
+# Xiaomi 13T DisplayFeature AIDL HAL & daemon
+/(vendor|system/vendor)/bin/hw/vendor\.xiaomi\.hardware\.displayfeature_aidl-service  u:object_r:vendor_hal_displayfeature_xiaomi_default_exec:s0
+/(vendor|system/vendor)/bin/displayfeature                                            u:object_r:vendor_displayfeature_exec:s0
