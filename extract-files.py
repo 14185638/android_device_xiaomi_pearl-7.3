@@ -40,7 +40,7 @@ namespace_imports = [
     'hardware/mediatek/libion_mtk',
     'hardware/mediatek/libmtkperf_client',
     'hardware/xiaomi',
-    'vendor/xiaomi/pearl'
+    'vendor/xiaomi/pearl/libmali-r54',
 ]
 
 lib_fixups: lib_fixups_user_type = {
@@ -184,17 +184,11 @@ blob_fixups: blob_fixups_user_type = {
             _displayservice_ctor_vtable,
             lambda m: _displayservice_ping.ljust(len(m.group(0)), b'\x00')),
 
-    ('vendor/lib64/mt6895/libmtkcam_stdutils.so',
-     'vendor/lib64/hw/mt6895/android.hardware.camera.provider@2.6-impl-mediatek.so'): blob_fixup()
+    'vendor/lib64/mt6895/libmtkcam_stdutils.so': blob_fixup()
         .replace_needed('libutils.so', 'libutils-v32.so'),
 
     'vendor/bin/hw/mtkfusionrild': blob_fixup()
         .add_needed('libutils-v32.so'),
-
-    'vendor/lib64/hw/mt6895/vendor.mediatek.hardware.pq@2.15-impl.so': blob_fixup()
-        .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so')
-        .replace_needed('libutils.so', 'libutils-v32.so')
-        .replace_needed('libsensorndkbridge.so', 'android.hardware.sensors@1.0-convert-shared.so'),
 
     ('vendor/lib64/mt6895/libaalservice.so',
      'vendor/bin/mnld'): blob_fixup()
