@@ -9,5 +9,7 @@
 /(vendor|system/vendor)/bin/hw/vendor\.xiaomi\.hardware\.displayfeature_aidl-service  u:object_r:vendor_hal_displayfeature_xiaomi_default_exec:s0
 /(vendor|system/vendor)/bin/displayfeature                                            u:object_r:vendor_displayfeature_exec:s0
 
-# Gralloc IP capability XMLs (SP-HAL)
+# Gralloc IP capability XMLs & SP-HAL deps
 /vendor/etc/gralloc(/.*)?                                                             u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib(64)?/vendor\.mediatek\.hardware\.graphics-V[0-9]+-ndk\.so u:object_r:same_process_hal_file:s0
+/vendor/firmware/mali_csffw_reload\.bin                                               u:object_r:same_process_hal_file:s0
