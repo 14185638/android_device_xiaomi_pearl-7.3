@@ -35,6 +35,23 @@
 static constexpr int32_t kY16VendorFormat = 540422489;  // 0x20363159
 // com.xiaomi.scaler.availableStreamConfigurations
 static constexpr uint32_t kXiaomiStreamConfigs = 0x9101001cu;
+// 相机拓扑与变焦相关 tag（PEARL 硬件修正：13T HAL 默认暴露了 13T 长焦拓扑）
+static constexpr uint32_t kXiaomiRoleCameraId = 0x91010021u;       // int32[1]
+static constexpr uint32_t kXiaomiMinDigitalZoom = 0x9101001fu;     // float[1]
+static constexpr uint32_t kXiaomiFocalLength35mm = 0x9101004du;    // float[1]
+static constexpr uint32_t kXiaomiTeleFallbackSupp = 0x91010091u;   // byte[1]
+static constexpr uint32_t kMtkMultiCamZoomSteps = 0x800a000au;     // float[]
+static constexpr uint32_t kLogicalPhysicalIds = 0x001a0000u;       // byte[]
+static constexpr uint32_t kZoomRatioRange = 0x0001002eu;           // float[2]
+static constexpr uint32_t kAvailableFocalLengths = 0x00090002u;    // float[1]
+static constexpr uint32_t kMinFocusDistance = 0x00090005u;         // float[1]
+static constexpr uint32_t kMaxDigitalZoom = 0x000d0004u;           // float[1]
+static constexpr uint32_t kActiveArraySize = 0x000f0000u;          // int32[4]
+
+static constexpr int32_t kRoleBackTele = 20;
+static constexpr int32_t kRoleBackMacro = 22;
+static constexpr int32_t kRoleBackSat = 60;
+static constexpr int32_t kRoleBack3PartSat = 64;
 
 static constexpr const char* kDeviceLib = "libmtkcam_hal_android_device.so";
 static constexpr const char* kCommonLib = "libmtkcam_hal_android_common.so";
@@ -82,30 +99,70 @@ static bool appendInt64Rows(camera_metadata_t* dst, uint32_t tag,
   return update_camera_metadata_entry(dst, idx, data.data(), data.size(), nullptr) == 0;
 }
 
+static bool replaceBytes(camera_metadata_t* dst, uint32_t tag,
+                         const uint8_t* data, size_t count) {
+  camera_metadata_entry_t e;
+  if (find_camera_metadata_entry(dst, tag, &e) != 0) return false;
+  if (e.type != TYPE_BYTE) return false;
+  return update_camera_metadata_entry(dst, e.index, data, count, nullptr) == 0;
+}
+
+static bool replaceInt32(camera_metadata_t* dst, uint32_t tag,
+                         const int32_t* data, size_t count) {
+  camera_metadata_entry_t e;
+  if (find_camera_metadata_entry(dst, tag, &e) != 0) return false;
+  if (e.type != TYPE_INT32) return false;
+  return update_camera_metadata_entry(dst, e.index, data, count, nullptr) == 0;
+}
+
+static bool replaceFloats(camera_metadata_t* dst, uint32_t tag,
+                          const float* data, size_t count) {
+  camera_metadata_entry_t e;
+  if (find_camera_metadata_entry(dst, tag, &e) != 0) return false;
+  if (e.type != TYPE_FLOAT) return false;
+  return update_camera_metadata_entry(dst, e.index, data, count, nullptr) == 0;
+}
+
+static bool readRoleCameraId(const camera_metadata_t* src, int32_t* role) {
+  camera_metadata_ro_entry_t e;
+  if (find_camera_metadata_ro_entry(src, kXiaomiRoleCameraId, &e) != 0) return false;
+  if (e.type != TYPE_INT32 || e.count < 1) return false;
+  *role = e.data.i32[0];
+  return true;
+}
+
+static bool isMacroActiveArray(const camera_metadata_t* src) {
+  camera_metadata_ro_entry_t e;
+  if (find_camera_metadata_ro_entry(src, kActiveArraySize, &e) != 0) return false;
+  if (e.type != TYPE_INT32 || e.count < 4) return false;
+  return (e.data.i32[2] - e.data.i32[0] == 1600) &&
+         (e.data.i32[3] - e.data.i32[1] == 1200);
+}
+
+static bool hasPhysicalId2(const camera_metadata_t* src) {
+  static constexpr uint8_t kPhys732[6] = {'7', '\0', '3', '\0', '2', '\0'};
+  camera_metadata_ro_entry_t e;
+  if (find_camera_metadata_ro_entry(src, kLogicalPhysicalIds, &e) != 0) return false;
+  if (e.type != TYPE_BYTE || e.count != sizeof(kPhys732)) return false;
+  return std::memcmp(e.data.u8, kPhys732, sizeof(kPhys732)) == 0;
+}
+
+static bool needsMultiCamZoomStepTrim(const camera_metadata_t* src) {
+  camera_metadata_ro_entry_t e;
+  if (find_camera_metadata_ro_entry(src, kMtkMultiCamZoomSteps, &e) != 0) return false;
+  return e.type == TYPE_FLOAT && e.count > 2;
+}
+
+static bool isTeleFallbackEnabled(const camera_metadata_t* src) {
+  camera_metadata_ro_entry_t e;
+  if (find_camera_metadata_ro_entry(src, kXiaomiTeleFallbackSupp, &e) != 0) return false;
+  return e.type == TYPE_BYTE && e.count >= 1 && e.data.u8[0] != 0;
+}
+
 // 返回 true 表示替换了 buffer
 static bool patchStaticMetadata(camera_metadata_t** pp) {
   camera_metadata_t* src = *pp;
   if (src == nullptr) return false;
-
-  camera_metadata_ro_entry_t vend;
-  if (find_camera_metadata_ro_entry(src, kXiaomiStreamConfigs, &vend) != 0) return false;
-  if (vend.type != TYPE_INT32 || vend.count < 4) return false;
-
-  std::vector<int32_t> rows;
-  std::vector<int64_t> durRows;
-  for (size_t i = 0; i + 3 < vend.count; i += 4) {
-    if (vend.data.i32[i] != kY16VendorFormat) continue;
-    rows.push_back(vend.data.i32[i]);
-    rows.push_back(vend.data.i32[i + 1]);
-    rows.push_back(vend.data.i32[i + 2]);
-    rows.push_back(vend.data.i32[i + 3]);
-    // 30fps 对应的帧时长（纳秒）
-    durRows.push_back(static_cast<int64_t>(kY16VendorFormat));
-    durRows.push_back(static_cast<int64_t>(vend.data.i32[i + 1]));
-    durRows.push_back(static_cast<int64_t>(vend.data.i32[i + 2]));
-    durRows.push_back(33333333);
-  }
-  if (rows.empty()) return false;
 
   // 必须是静态能力：带标准 scaler 流配置 tag
   camera_metadata_ro_entry_t sc;
@@ -113,11 +170,51 @@ static bool patchStaticMetadata(camera_metadata_t** pp) {
                                     &sc) != 0) {
     return false;
   }
+
+  // 1) Y16 深度流配置注入
+  std::vector<int32_t> rows;
+  std::vector<int64_t> durRows;
+  bool alreadyHasY16 = false;
   for (size_t i = 0; i + 3 < sc.count; i += 4) {
-    if (sc.data.i32[i] == kY16VendorFormat) return false;  // 已注入过
+    if (sc.data.i32[i] == kY16VendorFormat) {
+      alreadyHasY16 = true;
+      break;
+    }
+  }
+  if (!alreadyHasY16) {
+    camera_metadata_ro_entry_t vend;
+    if (find_camera_metadata_ro_entry(src, kXiaomiStreamConfigs, &vend) == 0 &&
+        vend.type == TYPE_INT32 && vend.count >= 4) {
+      for (size_t i = 0; i + 3 < vend.count; i += 4) {
+        if (vend.data.i32[i] != kY16VendorFormat) continue;
+        rows.push_back(vend.data.i32[i]);
+        rows.push_back(vend.data.i32[i + 1]);
+        rows.push_back(vend.data.i32[i + 2]);
+        rows.push_back(vend.data.i32[i + 3]);
+        // 30fps 对应的帧时长（纳秒）
+        durRows.push_back(static_cast<int64_t>(kY16VendorFormat));
+        durRows.push_back(static_cast<int64_t>(vend.data.i32[i + 1]));
+        durRows.push_back(static_cast<int64_t>(vend.data.i32[i + 2]));
+        durRows.push_back(33333333);
+      }
+    }
   }
 
-  const size_t extraData = rows.size() * sizeof(int32_t) + durRows.size() * sizeof(int64_t) + 256;
+  // 2) PEARL 相机拓扑修正（避免 13T HAL 把 2MP 微距暴露成 50mm 长焦）
+  int32_t role = -1;
+  const bool hasRole = readRoleCameraId(src, &role);
+  const bool patchMacroRole = hasRole && role == kRoleBackTele && isMacroActiveArray(src);
+  const bool patchSat = hasRole && role == kRoleBackSat &&
+                        (hasPhysicalId2(src) || needsMultiCamZoomStepTrim(src) ||
+                         isTeleFallbackEnabled(src));
+  const bool patch3PartSat = hasRole && role == kRoleBack3PartSat &&
+                             isTeleFallbackEnabled(src);
+
+  const bool needY16 = !rows.empty();
+  if (!needY16 && !patchMacroRole && !patchSat && !patch3PartSat) return false;
+
+  const size_t extraData =
+      needY16 ? (rows.size() * sizeof(int32_t) + durRows.size() * sizeof(int64_t) + 256) : 256;
   camera_metadata_t* dst = allocate_camera_metadata(get_camera_metadata_entry_capacity(src),
                                                     get_camera_metadata_data_capacity(src) + extraData);
   if (dst == nullptr) return false;
@@ -126,17 +223,61 @@ static bool patchStaticMetadata(camera_metadata_t** pp) {
     return false;
   }
 
-  const bool ok =
-      appendInt32Rows(dst, ANDROID_SCALER_AVAILABLE_STREAM_CONFIGURATIONS, rows) &&
-      appendInt64Rows(dst, ANDROID_SCALER_AVAILABLE_MIN_FRAME_DURATIONS, durRows) &&
-      appendInt64Rows(dst, ANDROID_SCALER_AVAILABLE_STALL_DURATIONS, durRows);
-  if (!ok) {
-    free_camera_metadata(dst);
-    return false;
+  if (needY16) {
+    const bool ok =
+        appendInt32Rows(dst, ANDROID_SCALER_AVAILABLE_STREAM_CONFIGURATIONS, rows) &&
+        appendInt64Rows(dst, ANDROID_SCALER_AVAILABLE_MIN_FRAME_DURATIONS, durRows) &&
+        appendInt64Rows(dst, ANDROID_SCALER_AVAILABLE_STALL_DURATIONS, durRows);
+    if (!ok) {
+      free_camera_metadata(dst);
+      return false;
+    }
+    LOGI("y16 injected into standard stream configurations (%zu rows)", rows.size() / 4);
+  }
+
+  if (patchMacroRole) {
+    // cid=2 实际为 PEARL 2MP 定焦微距 gc02m1，不是 13T 长焦
+    const int32_t macroRole = kRoleBackMacro;
+    const float focal = 2.00f;
+    const float minFocusDist = 0.0f;
+    const float zoomRange[2] = {1.0f, 4.0f};
+    const float maxZoom = 4.0f;
+    const float minZoom = 1.0f;
+    const float focal35mm = 24.0f;
+    replaceInt32(dst, kXiaomiRoleCameraId, &macroRole, 1);
+    replaceFloats(dst, kAvailableFocalLengths, &focal, 1);
+    replaceFloats(dst, kMinFocusDistance, &minFocusDist, 1);
+    replaceFloats(dst, kZoomRatioRange, zoomRange, 2);
+    replaceFloats(dst, kMaxDigitalZoom, &maxZoom, 1);
+    replaceFloats(dst, kXiaomiMinDigitalZoom, &minZoom, 1);
+    replaceFloats(dst, kXiaomiFocalLength35mm, &focal35mm, 1);
+    LOGI("patched cid role 20 -> 22 (PEARL macro gc02m1)");
+  }
+
+  if (patchSat) {
+    // 注意：保留 com.xiaomi.cameraid.role.cameraIds = [60, 62]，否则 4K 录像会置灰
+    if (hasPhysicalId2(dst)) {
+      const uint8_t phys[4] = {'7', '\0', '3', '\0'};
+      replaceBytes(dst, kLogicalPhysicalIds, phys, sizeof(phys));
+    }
+    if (needsMultiCamZoomStepTrim(dst)) {
+      const float steps[2] = {0.6f, 1.0f};
+      replaceFloats(dst, kMtkMultiCamZoomSteps, steps, 2);
+    }
+    if (isTeleFallbackEnabled(dst)) {
+      const uint8_t disabled = 0;
+      replaceBytes(dst, kXiaomiTeleFallbackSupp, &disabled, 1);
+    }
+    LOGI("patched SAT role=60 (drop phys 2, zoomSteps=[0.6,1.0], teleFallback=0)");
+  }
+
+  if (patch3PartSat) {
+    const uint8_t disabled = 0;
+    replaceBytes(dst, kXiaomiTeleFallbackSupp, &disabled, 1);
+    LOGI("patched 3PARTSAT role=64 (teleFallback=0)");
   }
 
   *pp = dst;
-  LOGI("y16 injected into standard stream configurations (%zu rows)", rows.size() / 4);
   return true;
 }
 
