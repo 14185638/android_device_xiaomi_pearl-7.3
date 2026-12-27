@@ -54,6 +54,7 @@ adsp-v2.ko
 audio_ipi.ko
 snd-soc-rt5512.ko
 richtek_spm_cls.ko
+gpio-shared-proxy.ko
 snd-soc-tfa98xx.ko
 mtk-sp-spk-amp.ko
 mtk-btcvsd.ko
