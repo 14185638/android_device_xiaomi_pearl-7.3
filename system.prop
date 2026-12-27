@@ -17,3 +17,7 @@ ro.fm.seek_space=10
 # user-variant OTA with "Post build-tag release-keys does not match device
 # build tag test-keys".
 ro.build.tags=release-keys
+
+# Select AIDL Codec2 HAL so Codec2Client discovers 13T c2.mtk.* hardware codecs
+# even while vendor manifest target-level stays at 7 for legacy HIDL HALs.
+media.c2.hal.selection=aidl
