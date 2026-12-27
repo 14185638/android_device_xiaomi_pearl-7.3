@@ -4,6 +4,10 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+# PEARL ships its own media_profiles_V1_0.xml (cameraId 7 4K/highspeed);
+# tell mt6895-common to skip copying its shared copy.
+PEARL_MEDIA_PROFILES_OVERRIDE := true
+
 # Inherit from mt6895-common
 $(call inherit-product, device/xiaomi/mt6895-common/mt6895.mk)
 
