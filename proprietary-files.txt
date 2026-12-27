@@ -449,9 +449,6 @@ vendor/lib64/vendor.xiaomi.hardware.aidlbgservice-V1-ndk.so|0b0998700d0305d28982
 vendor/lib64/vendor.xiaomi.hardware.displayfeature_aidl-V2-ndk.so|04c64f51c86e5e853e63ade9f0982728a6d435a3
 odm/etc/df_default.xml|06b6e68205a350e044a7f583d4487051751d6653
 odm/etc/screen_light.xml|f3b357d7609c06358f009adf331ac80eb4d3f864
-odm/etc/dsi_m12a_36_02_0a_dsc_cmd_mi.xml|cf5644f44c0445c42c2e160f563be428ddb66d93
-odm/etc/m12a_36_02_0a_dsc_cmd_pq.xml|fdec7c62e1fb79c0f1d88802dbf01140a6cbf2e8
-odm/etc/m12a_36_02_0a_dsc_cmd_cust_silky_brightness.xml|3bcf240bda7cc7f87875d50e20ba829ff6875cb0
 
 # --- 13T tuning_DB (aristotle + common) & PEARL sensor tuning_DB ---
 vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/ISP_info.db|3b08b5319b8f7c0aa0a50c9d9cad33d93f211a2e

@@ -347,3 +347,14 @@ ro.vendor.arm.gralloc.afrc_luma_usage_flags=0x1400000000000000,0x120000000000000
 ro.vendor.arm.gralloc.afrc_luma_usage_mask=0x1600000000000000
 ro.vendor.arm.gralloc.afrc_chroma_usage_flags=0x100000000000000,0x80000000000000,0x180000000000000
 ro.vendor.arm.gralloc.afrc_chroma_usage_mask=0x180000000000000
+
+# Display / PQ overrides for PEARL LCD (aligned with xaga_port_aristotle)
+ro.vendor.bcbc.enable=false
+ro.vendor.histogram.enable=0
+ro.vendor.display.max_hdr_luminance=500
+
+# Camera 13T workarounds (aligned with xaga_port_aristotle)
+vendor.debug.tpi.s.eis.onoff=0
+vendor.debug.tpi.s.his.onoff=0
+vendor.debug.sat.warp.width=22
+vendor.debug.sat.warp.height=11
