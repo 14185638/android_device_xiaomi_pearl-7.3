@@ -10,6 +10,11 @@ vendor/bin/hw/vendor.mediatek.hardware.mms-service|d90c97f2f422639da1a05beb74768
 vendor/bin/hw/vendor.mediatek.hardware.pq_aidl-service|19ce570172624107aaec24fe7a1d82ab58eca06c
 vendor/bin/hw/vendor.xiaomi.hardware.displayfeature_aidl-service|31184e30ebe201e6683799c34fd81370b9f2f0fb
 vendor/etc/cust_color.xml|6109342b47d9e99c626716ebcd76905e172f18f1
+vendor/etc/gralloc/cam.xml|a205f8005442747c574bf615e6207337e8ef6231
+vendor/etc/gralloc/dpu.xml|6694d2c3b4302b0f60e5a86c1a24200f3fa5a254
+vendor/etc/gralloc/dpu_aeu.xml|817ede64e167dae3f507726c94f6459d1e9d8ced
+vendor/etc/gralloc/gpu.xml|3416e936cb88358a81979a363e639f05ee0f166b
+vendor/etc/gralloc/vpu.xml|a6d1b62e730acac33425f9b41f8788948f6d8023
 vendor/etc/init/android.hardware.graphics.allocator-V2-service-mediatek.rc|3fc80afb99e80bf7fd073a2ab28314d44d3a11c2
 vendor/etc/init/android.hardware.graphics.composer@3.4-service.rc|4e5f09002bfc899c6908ce71bd27d39c76e3f68c
 vendor/etc/init/android.hardware.media.c2-mediatek-64b.rc|13fc83667fcc3c7d82bbd5dd8bcb4b28bf92c675

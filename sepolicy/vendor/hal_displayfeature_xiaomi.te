@@ -60,3 +60,10 @@ hal_client_domain(mtk_hal_pq, hal_mtk_composer_ext)
 
 # 2) mtk_hal_camera registering aidlbgservice
 allow mtk_hal_camera hal_aidlbgservice_service:service_manager { add find };
+
+# 3) displayfeature registering DisplayFeatureControl via vndservicemanager
+allow vendor_displayfeature vendor_DisplayFeatureControl_service:service_manager { add find };
+
+# 4) composer reading panel_info under vendor_displayfeature_sysfs
+allow hal_graphics_composer_default vendor_displayfeature_sysfs:dir search;
+allow hal_graphics_composer_default vendor_displayfeature_sysfs:file r_file_perms;
