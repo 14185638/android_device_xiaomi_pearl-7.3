@@ -27,6 +27,10 @@ TARGET_BOOTLOADER_BOARD_NAME := pearl
 # Display
 TARGET_SCREEN_DENSITY := 440
 
+# VINTF manifest from the 13T connectivity stack (avoid clash with AOSP gnss-default.xml)
+DEVICE_MANIFEST_FILE += \
+    vendor/xiaomi/pearl/proprietary/vendor/etc/vintf/manifest/gnss-default.xml
+
 # Kernel
 TARGET_KERNEL_CONFIG := \
 	gki_defconfig \
