@@ -140,6 +140,11 @@ PRODUCT_MAINLINE_BLUETOOTH_SEPOLICY_DEV_CERTIFICATES := .android-certs/
 $(call inherit-product, device/xiaomi/pearl/libmali-r54/libmali-r54.mk)
 $(call inherit-product, vendor/xiaomi/pearl/libmali-r54/libmali-r54-vendor.mk)
 
+# Audio speech-enhancement compatibility shim for Aristotle's split
+# libmtkspparser/libMtkSpeechEnh libraries.
+PRODUCT_PACKAGES += \
+    lib_speech_enh
+
 # Camera metadata inject: publish the vendor Y16 depth format in the
 # standard scaler keys so cameraserver accepts the portrait stream.
 PRODUCT_PACKAGES += \
